@@ -2,7 +2,7 @@ import SwiftUI
 import CoreGraphics
 
 struct DashboardView: View {
-    @ObservedObject var viewModel: BigDockLockerViewModel
+    @ObservedObject var viewModel: DockLockerViewModel
 
     var body: some View {
         VStack(spacing: 24) {

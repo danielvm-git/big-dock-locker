@@ -2,7 +2,7 @@ import Foundation
 import CoreGraphics
 import AppKit
 
-public class BigDockLockerEngine {
+public class DockLockerEngine {
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
 
@@ -60,7 +60,7 @@ public class BigDockLockerEngine {
 
         let callback: CGEventTapCallBack = { (_, type, event, refcon) -> Unmanaged<CGEvent>? in
             guard let refcon = refcon else { return Unmanaged.passUnretained(event) }
-            let engine = Unmanaged<BigDockLockerEngine>.fromOpaque(refcon).takeUnretainedValue()
+            let engine = Unmanaged<DockLockerEngine>.fromOpaque(refcon).takeUnretainedValue()
 
             // macOS notifies us here (regardless of the event mask) when it
             // disables the tap. This is the event we were previously missing —

@@ -4,7 +4,7 @@ import CoreGraphics
 import AppKit
 
 @MainActor
-public class BigDockLockerViewModel: ObservableObject {
+public class DockLockerViewModel: ObservableObject {
     @Published public var displays: [DisplayInfo] = []
     @Published public var lockedDisplayID: CGDirectDisplayID?
     @Published public var isGranted: Bool = false
@@ -13,7 +13,7 @@ public class BigDockLockerViewModel: ObservableObject {
     @Published public var launchAtLogin: Bool = false
 
     private let displayManager = DisplayManager()
-    private let engine = BigDockLockerEngine()
+    private let engine = DockLockerEngine()
     private var cancellables = Set<AnyCancellable>()
 
     /// Last observed set of display IDs, so we can log reconfigurations

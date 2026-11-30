@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import BigDockLocker
+@testable import DockLocker
 
 struct PermissionsTests {
     @Test func testAXIsProcessTrusted() async throws {

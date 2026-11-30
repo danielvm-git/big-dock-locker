@@ -2,7 +2,7 @@ import SwiftUI
 import AppKit
 
 @main
-struct BigDockLockerApp: App {
+struct DockLockerApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
@@ -34,7 +34,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 class MenuBarController: NSObject {
     private var statusItem: NSStatusItem?
     private var dashboardWindow: NSWindow?
-    private let viewModel = BigDockLockerViewModel()
+    private let viewModel = DockLockerViewModel()
 
     override init() {
         super.init()

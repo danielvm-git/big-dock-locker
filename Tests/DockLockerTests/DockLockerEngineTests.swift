@@ -2,9 +2,9 @@ import Testing
 import Foundation
 import CoreGraphics
 import AppKit
-@testable import BigDockLocker
+@testable import DockLocker
 
-struct BigDockLockerEngineTests {
+struct DockLockerEngineTests {
 
     @Test func testCoordinateConversion() async throws {
         // Mocking screen setup
