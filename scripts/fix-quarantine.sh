@@ -1,12 +1,12 @@
 #!/bin/bash
-# fix-quarantine.sh - A utility to help users run BigDockLocker if Gatekeeper blocks it.
+# fix-quarantine.sh - A utility to help users run DockLocker if Gatekeeper blocks it.
 
-TARGET_PATH="${1:-/Applications/BigDockLocker.app}"
+TARGET_PATH="${1:-/Applications/DockLocker.app}"
 
 if [ ! -e "$TARGET_PATH" ]; then
     echo "❌ Error: '$TARGET_PATH' not found."
     echo "Usage: $0 [path_to_app_or_dmg]"
-    echo "Default: /Applications/BigDockLocker.app"
+    echo "Default: /Applications/DockLocker.app"
     exit 1
 fi
 

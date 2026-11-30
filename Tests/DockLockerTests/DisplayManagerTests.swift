@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import BigDockLocker
+@testable import DockLocker
 
 struct DisplayManagerTests {
     @Test func testGetAllDisplaysReturnsAtLeastOneDisplay() async throws {

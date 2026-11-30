@@ -1,4 +1,4 @@
-# Big DockLocker — BCP-Aware Stories
+# DockLocker — BCP-Aware Stories
 
 Complete specification for macOS Dock anti-jumping app, using BCP-aware story format.
 
@@ -549,7 +549,7 @@ Request, verify, and monitor macOS Accessibility permissions (required for Dock 
 ## Interface Elements
 - **Permission Grant UI (in Dashboard):**
   - Button: "Grant Accessibility Permission"
-  - Text: "Big DockLocker needs Accessibility permission to monitor and control the Dock. Click below to open System Preferences."
+  - Text: "DockLocker needs Accessibility permission to monitor and control the Dock. Click below to open System Preferences."
   - Result: Opens macOS System Preferences > Security & Privacy > Accessibility.
 
 ## Roles & Permissions
@@ -601,7 +601,7 @@ Request, verify, and monitor macOS Accessibility permissions (required for Dock 
 
 ### Happy Path: Permission Granted at Launch
 ```gherkin
-Given user has granted Accessibility permission to Big DockLocker
+Given user has granted Accessibility permission to DockLocker
  When app launches
  Then permission check succeeds
   And lock controls are enabled in Dashboard
@@ -677,7 +677,7 @@ Maintain a persistent audit trail of all lock events (detection, attempts, failu
 
 ## Business Rules
 - **Rule 1:** Every significant event (DockPositionDelta, LockAttempt, LockFailedEvent, PermissionLostEvent) is logged to file.
-- **Rule 2:** Logs are written to ~/Library/Logs/BigDockLocker/ with filename pattern BigDockLocker-YYYY-MM-DD.log.
+- **Rule 2:** Logs are written to ~/Library/Logs/DockLocker/ with filename pattern DockLocker-YYYY-MM-DD.log.
 - **Rule 3:** Logs rotate daily; logs older than 7 days are automatically deleted.
 - **Rule 4:** User can toggle logging on/off via Dashboard (story 3); default is OFF to minimize disk I/O and privacy concerns.
 - **Rule 5:** Log entries include timestamp, event type, delta details, outcome, and (if applicable) error messages.
@@ -692,7 +692,7 @@ Maintain a persistent audit trail of all lock events (detection, attempts, failu
 ## Solution Variabilities
 - **Log Level:** Configurable via DockConfiguration.logLevel (normal vs. verbose). Verbose includes full Dock rect details; normal is higher-level.
 - **Log Retention Days:** Configurable via DockConfiguration.logRetentionDays (default: 7 days).
-- **Log File Path:** Configurable via DockConfiguration.logPath (default: ~/Library/Logs/BigDockLocker/).
+- **Log File Path:** Configurable via DockConfiguration.logPath (default: ~/Library/Logs/DockLocker/).
 
 ## Domain Entities
 
@@ -709,7 +709,7 @@ Maintain a persistent audit trail of all lock events (detection, attempts, failu
 
 ## Boundaries & Entity Interactions
 - **Event Boundary:** Monitor, Lock, Permissions systems emit events → LogFile captures and writes to disk.
-- **File System Boundary:** Logs stored at ~/Library/Logs/BigDockLocker/BigDockLocker-YYYY-MM-DD.log; rotated/deleted daily.
+- **File System Boundary:** Logs stored at ~/Library/Logs/DockLocker/DockLocker-YYYY-MM-DD.log; rotated/deleted daily.
 
 ## Background Processes
 - **Process 1: Log Writer**
@@ -734,7 +734,7 @@ Maintain a persistent audit trail of all lock events (detection, attempts, failu
 
 - [ ] **AC1:** Every DockPositionDelta, LockAttempt, LockFailedEvent, PermissionCheckResult is logged to file (if loggingEnabled = true).
 - [ ] **AC2:** Log entries include timestamp, event type, relevant details (e.g., delta values), and outcome.
-- [ ] **AC3:** Logs are stored in ~/Library/Logs/BigDockLocker/ with filename pattern BigDockLocker-YYYY-MM-DD.log.
+- [ ] **AC3:** Logs are stored in ~/Library/Logs/DockLocker/ with filename pattern DockLocker-YYYY-MM-DD.log.
 - [ ] **AC4:** Logs rotate daily; logs older than logRetentionDays (default: 7) are deleted automatically.
 - [ ] **AC5:** User can toggle logging on/off via Dashboard; loggingEnabled affects all log writers.
 - [ ] **AC6:** User can export logs as .zip via Dashboard; .zip includes all log files from past 7 days.
@@ -747,7 +747,7 @@ Maintain a persistent audit trail of all lock events (detection, attempts, failu
 Given loggingEnabled = true
  When DockPositionDelta event occurs
  Then LogEntry is created with timestamp, event type, delta values
-  And LogEntry is written to BigDockLocker-YYYY-MM-DD.log
+  And LogEntry is written to DockLocker-YYYY-MM-DD.log
   And log file is readable and parseable
 ```
 
@@ -765,7 +765,7 @@ Given today's log file has 50 events
  When calendar advances to next day (midnight)
  Then rotation process runs
   And today's log file is finalized (no further writes)
-  And new log file BigDockLocker-YYYY-MM-DD.log is created for new day
+  And new log file DockLocker-YYYY-MM-DD.log is created for new day
   And audit logs the rotation
 ```
 
@@ -783,7 +783,7 @@ Given log files from the past 7 days are present
 Given user has enabled logging for 3 days
  When user clicks "Export logs as .zip" in Dashboard
  Then system creates .zip with all 3 log files
-  And saves to ~/Downloads/BigDockLocker-logs-YYYY-MM-DD.zip
+  And saves to ~/Downloads/DockLocker-logs-YYYY-MM-DD.zip
   And user can extract and view logs
 ```
 
@@ -798,7 +798,7 @@ Given user has enabled logging for 3 days
 | Roles/Permissions | 1 | User can enable/disable and export |
 | Solution Variabilities | 3 | Log level (normal/verbose); retention days; file path |
 | Domain Entities | 7 | DockConfiguration, DockPositionDelta, LockAttempt, LockFailedEvent, PermissionCheckResult, LogEntry, LogFile |
-| Boundaries | 1 | File system (~/Library/Logs/BigDockLocker/) |
+| Boundaries | 1 | File system (~/Library/Logs/DockLocker/) |
 | Background Processes | 2 | Log writer; rotation & cleanup |
 | Notifications | 2 | LogWriterStatusEvent; ExportLogsEvent |
 | Audits | 2 | Event log file + meta-audit for rotation/deletion |

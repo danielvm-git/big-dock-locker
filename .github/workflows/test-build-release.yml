@@ -82,7 +82,7 @@ jobs:
 
       - name: Verify binary
         run: |
-          BINARY=$(find .build/${{ matrix.arch }}-apple-macosx/release -maxdepth 1 -name BigDockLocker -type f)
+          BINARY=$(find .build/${{ matrix.arch }}-apple-macosx/release -maxdepth 1 -name DockLocker -type f)
           test -x "$BINARY" || { echo "::error::no release binary for ${{ matrix.arch }}"; exit 1; }
           file "$BINARY"
 

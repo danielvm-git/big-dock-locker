@@ -2,13 +2,13 @@
 import PackageDescription
 
 let package = Package(
-    name: "BigDockLocker",
+    name: "DockLocker",
     platforms: [
         .macOS(.v13)
     ],
     targets: [
         .executableTarget(
-            name: "BigDockLocker",
+            name: "DockLocker",
             linkerSettings: [
                 .unsafeFlags([
                     "-Xlinker", "-sectcreate",
@@ -19,8 +19,8 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "BigDockLockerTests",
-            dependencies: ["BigDockLocker"]
+            name: "DockLockerTests",
+            dependencies: ["DockLocker"]
         )
     ]
 )

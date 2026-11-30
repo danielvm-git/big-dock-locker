@@ -1,6 +1,6 @@
-# Big DockLocker: BCP-Aware Specifications
+# DockLocker: BCP-Aware Specifications
 
-This folder contains Big DockLocker's complete specification using a **BCP-aware story template** designed to make business complexity countable and transparent.
+This folder contains DockLocker's complete specification using a **BCP-aware story template** designed to make business complexity countable and transparent.
 
 ## Documents
 
@@ -13,7 +13,7 @@ The core story template. Use this as your template for any new story.
 - Definition of Done checklist
 
 ### 2. **BCP-STORIES.md**
-Complete Big DockLocker app specification in 7 stories.
+Complete DockLocker app specification in 7 stories.
 
 **Stories:**
 1. **Monitor-Dock-Events** [M3] — Background Accessibility monitoring for Dock position changes
@@ -90,4 +90,4 @@ Why this template works and how to use it for accurate complexity counting.
 ---
 
 **Created:** May 22, 2026  
-**Project:** Big DockLocker
+**Project:** DockLocker

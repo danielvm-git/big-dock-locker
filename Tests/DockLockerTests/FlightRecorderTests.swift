@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import BigDockLocker
+@testable import DockLocker
 
 /// Tests for the flight recorder's pure pieces: line formats, gap classification,
 /// retention pruning and the crash sentinel. File I/O and AppKit probing are

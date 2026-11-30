@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Big DockLocker diagnostics collector.
+# DockLocker diagnostics collector.
 #
 # Builds ONE paste-ready text file. The anomaly summary comes first, so a failure
 # that took two weeks to appear is readable without shipping two weeks of lines.
@@ -11,8 +11,8 @@
 
 set -uo pipefail
 
-LOG_DIR="${1:-$HOME/Library/Logs/BigDockLocker}"
-OUT="${2:-$HOME/Desktop/BigDockLocker-diagnostics-$(date +%Y%m%d-%H%M%S).txt}"
+LOG_DIR="${1:-$HOME/Library/Logs/DockLocker}"
+OUT="${2:-$HOME/Desktop/DockLocker-diagnostics-$(date +%Y%m%d-%H%M%S).txt}"
 
 HEARTBEAT_VERBATIM_HOURS=72
 EVENT_LINE_LIMIT=4000
@@ -154,7 +154,7 @@ PROG
 section "BIG DOCKLOCKER DIAGNOSTICS"
 emit "collected:      $(date '+%Y-%m-%d %H:%M:%S %Z')"
 emit "log directory:  $LOG_DIR"
-emit "app version:    $(defaults read /Applications/BigDockLocker.app/Contents/Info.plist \
+emit "app version:    $(defaults read /Applications/DockLocker.app/Contents/Info.plist \
                                 CFBundleShortVersionString 2>/dev/null || echo 'not installed in /Applications')"
 emit "macOS:          $(sw_vers -productVersion) ($(sw_vers -buildVersion))"
 emit "hardware:       $(sysctl -n machdep.cpu.brand_string 2>/dev/null || uname -m)"
@@ -214,7 +214,7 @@ awk -v cutoff="$CUTOFF" -f "$WORK/lib.awk" -f "$WORK/tail.awk" "$ALL_HEARTBEATS"
 # --------------------------------------------------------------- unified log
 section "UNIFIED LOG — warnings and errors, last 7 days"
 log show --last 7d --style compact \
-    --predicate 'subsystem == "com.danielvm.BigDockLocker"' 2>/dev/null \
+    --predicate 'subsystem == "com.danielvm.DockLocker"' 2>/dev/null \
     | grep -Ei 'error|warn|disabled|gap|reenable' | tail -"$LOG_SHOW_LIMIT" >> "$OUT"
 
 # ------------------------------------------------------------------ redaction
