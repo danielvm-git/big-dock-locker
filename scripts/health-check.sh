@@ -1,5 +1,5 @@
 #!/bin/bash
-# Big DockLocker health check.
+# DockLocker health check.
 #
 # Read-only and idempotent: it never writes or changes anything. Exit 0 = healthy,
 # 1 = something needs attention.
@@ -9,8 +9,8 @@
 
 set -uo pipefail
 
-LOG_DIR="$HOME/Library/Logs/BigDockLocker"
-SUBSYSTEM="com.danielvm.BigDockLocker"
+LOG_DIR="$HOME/Library/Logs/DockLocker"
+SUBSYSTEM="com.danielvm.DockLocker"
 STATUS=0
 
 HEARTBEAT=$(find "$LOG_DIR" -maxdepth 1 -name 'heartbeat-*.log' 2>/dev/null | LC_ALL=C sort | tail -1)
@@ -22,11 +22,11 @@ count_matches() {
     printf '%s' "${count:-0}"
 }
 
-echo "== Big DockLocker health check =="
+echo "== DockLocker health check =="
 
 # 1. Is the app running?
-if pgrep -x BigDockLocker >/dev/null 2>&1; then
-    echo "process:        running (pid $(pgrep -x BigDockLocker | tr '\n' ' '))"
+if pgrep -x DockLocker >/dev/null 2>&1; then
+    echo "process:        running (pid $(pgrep -x DockLocker | tr '\n' ' '))"
 else
     echo "process:        NOT running"
     STATUS=1
