@@ -45,7 +45,7 @@ class MenuBarController: NSObject {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
 
         if let button = statusItem?.button {
-            button.image = NSImage(systemSymbolName: "lock.display", accessibilityDescription: "Big DockLocker")
+            button.image = NSImage(systemSymbolName: "lock.display", accessibilityDescription: "DockLocker")
         }
 
         let menu = NSMenu()
@@ -70,7 +70,7 @@ class MenuBarController: NSObject {
             window.setFrameAutosaveName("Dashboard")
             window.contentView = NSHostingView(rootView: contentView)
             window.isReleasedWhenClosed = false
-            window.title = "Big DockLocker Dashboard"
+            window.title = "DockLocker Dashboard"
             dashboardWindow = window
         }
 

@@ -22,7 +22,7 @@ public class DockLockerViewModel: ObservableObject {
     private var lastDisplayIDs: [CGDirectDisplayID] = []
 
     public init() {
-        DockLog.notice(.lifecycle, "Big DockLocker launching. Logs: \(DockLog.directory.path)")
+        DockLog.notice(.lifecycle, "DockLocker launching. Logs: \(DockLog.directory.path)")
         self.lockedDisplayID = SettingsManager.shared.lockedDisplayID
         self.launchAtLogin = LoginItemManager.shared.isEnabled
         engine.lockedDisplayID = self.lockedDisplayID

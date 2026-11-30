@@ -89,7 +89,7 @@ public class DockLockerEngine {
             DockLog.error(.engine, message)
             DockLog.event(.engine, "TAP_CREATE", ["ok=0", "trusted=\(granted ? 1 : 0)"])
             print(message)
-            throw NSError(domain: "BigDockLockerEngine", code: 1, userInfo: [NSLocalizedDescriptionKey: message])
+            throw NSError(domain: "DockLockerEngine", code: 1, userInfo: [NSLocalizedDescriptionKey: message])
         }
 
         runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)

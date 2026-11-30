@@ -1,11 +1,11 @@
 import Foundation
 import os
 
-/// Centralized logging for Big DockLocker — the flight recorder.
+/// Centralized logging for DockLocker — the flight recorder.
 ///
 /// Three destinations, each doing a different job:
 ///
-/// 1. **Unified logging** (`os.Logger`, subsystem `com.danielvm.BigDockLocker`) —
+/// 1. **Unified logging** (`os.Logger`, subsystem `com.danielvm.DockLocker`) —
 ///    live and post-mortem with `log stream` / `log show`, kept by the system.
 /// 2. **`events-YYYY-MM-DD.log`** — rare, structured, human-readable lines: tap
 ///    created/disabled/re-enabled, sleep/wake, lock, session start/end, gaps.
@@ -36,16 +36,16 @@ public enum DockLog {
         return String(raw.prefix(6))
     }()
 
-    private static let subsystem = "com.danielvm.BigDockLocker"
+    private static let subsystem = "com.danielvm.DockLocker"
 
-    /// `~/Library/Logs/BigDockLocker`
+    /// `~/Library/Logs/DockLocker`
     public static let directory: URL = {
         let base = FileManager.default
             .urls(for: .libraryDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library")
         return base
             .appendingPathComponent("Logs", isDirectory: true)
-            .appendingPathComponent("BigDockLocker", isDirectory: true)
+            .appendingPathComponent("DockLocker", isDirectory: true)
     }()
 
     /// Kept for message text and for the health check script.
@@ -163,7 +163,7 @@ public enum DockLog {
 
     // MARK: - State (only touched on `queue`)
 
-    private static let queue = DispatchQueue(label: "com.danielvm.BigDockLocker.log")
+    private static let queue = DispatchQueue(label: "com.danielvm.DockLocker.log")
 
     private static let loggers: [Category: Logger] = [
         .engine: Logger(subsystem: subsystem, category: Category.engine.rawValue),

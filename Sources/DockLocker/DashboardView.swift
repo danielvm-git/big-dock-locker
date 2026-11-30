@@ -32,7 +32,7 @@ struct DashboardView: View {
             }
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Big DockLocker")
+                Text("DockLocker")
                     .font(.system(size: 22, weight: .bold, design: .rounded))
                     .foregroundColor(Theme.ink)
                 let version =
@@ -54,7 +54,7 @@ struct DashboardView: View {
                 Text("Accessibility Required")
                     .font(.headline)
             }
-            Text("Big DockLocker needs permission to prevent the Dock from jumping between displays.")
+            Text("DockLocker needs permission to prevent the Dock from jumping between displays.")
                 .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
 
