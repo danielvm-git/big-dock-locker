@@ -1,9 +1,9 @@
-# Big DockLocker — Claude Code
+# DockLocker — Claude Code
 
 Read CONVENTIONS.md before any GitHub or git operation.
 
 ## Project
-A native Swift dashboard application focused exclusively on anti-jumping logic for the macOS Dock, with a roadmap for full Big DockLocker Pro features.
+A native Swift dashboard application focused exclusively on anti-jumping logic for the macOS Dock, with a roadmap for full DockLock Pro features.
 Stack: Swift / SwiftUI / macOS native
 
 ## Commands
@@ -19,28 +19,28 @@ Stack: Swift / SwiftUI / macOS native
 ## Observability
 This app is a flight recorder (see `specs/PLAN-flight-recorder.md`). Three destinations:
 
-1. **Unified log** — subsystem `com.danielvm.BigDockLocker`.
-2. **`~/Library/Logs/BigDockLocker/events-YYYY-MM-DD.log`** — rare, structured incidents
+1. **Unified log** — subsystem `com.danielvm.DockLocker`.
+2. **`~/Library/Logs/DockLocker/events-YYYY-MM-DD.log`** — rare, structured incidents
    (`TAP_DISABLED`, `TAP_REENABLE`, `SLEEP`, `WAKE`, `LOCK`, `GAP`, `DOCK_WRONG_DISPLAY`).
-3. **`~/Library/Logs/BigDockLocker/heartbeat-YYYY-MM.log`** — one pipe-delimited line per
+3. **`~/Library/Logs/DockLocker/heartbeat-YYYY-MM.log`** — one pipe-delimited line per
    minute (16 columns, ~140 KB/month). Retention is 30 days **by age**; never by size.
 
 | What | Command |
 |------|---------|
 | Health check (read-only, idempotent) | `bash scripts/health-check.sh` |
 | Paste-ready bundle after a failure | `bash scripts/collect-diagnostics.sh` |
-| Tail incidents | `tail -f ~/Library/Logs/BigDockLocker/events-$(date +%Y-%m-%d).log` |
-| Unified log, live | `log stream --predicate 'subsystem == "com.danielvm.BigDockLocker"' --info` |
-| Unified log, last 6h | `log show --last 6h --predicate 'subsystem == "com.danielvm.BigDockLocker"' --info` |
-| Why protection died | `grep -E 'TAP_DISABLED|TAP_REENABLE|GAP|DOCK_WRONG' ~/Library/Logs/BigDockLocker/events-*.log` |
+| Tail incidents | `tail -f ~/Library/Logs/DockLocker/events-$(date +%Y-%m-%d).log` |
+| Unified log, live | `log stream --predicate 'subsystem == "com.danielvm.DockLocker"' --info` |
+| Unified log, last 6h | `log show --last 6h --predicate 'subsystem == "com.danielvm.DockLocker"' --info` |
+| Why protection died | `grep -E 'TAP_DISABLED|TAP_REENABLE|GAP|DOCK_WRONG' ~/Library/Logs/DockLocker/events-*.log` |
 
-`DockLog` (Sources/BigDockLocker/DockLog.swift) is the only logging entry point. Never log
+`DockLog` (Sources/DockLocker/DockLog.swift) is the only logging entry point. Never log
 in the per-event hot path — a slow tap callback is itself what makes macOS kill the tap.
 The heartbeat carries `cbmax_us` for exactly that: it is the kill predictor.
 
 ## Signing
 The app is ad-hoc signed, but the **designated requirement is pinned** to
-`identifier "com.danielvm.BigDockLocker"` in `scripts/build-app.sh` and `run.sh`.
+`identifier "com.danielvm.DockLocker"` in `scripts/build-app.sh` and `run.sh`.
 Never sign with a bare `codesign -s -`: that embeds `cdhash H"…"` as the
 requirement, and macOS keys Accessibility grants to it, so every new build
 silently invalidates the user's permission (visible in the log as

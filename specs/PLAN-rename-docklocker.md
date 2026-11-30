@@ -32,9 +32,11 @@ decision log below.
      migration — the user already cleared `~/Library/Logs/BigDockLocker/`
      before this change.
 2. **Ship via branch → PR → semantic-release.** This becomes a **MAJOR**
-   bump (commit prefixed `feat!:` with a `BREAKING CHANGE:` footer) because
-   existing installs lose their Accessibility grant and log history is not
-   migrated.
+   bump because existing installs lose their Accessibility grant and log
+   history is not migrated. `.releaserc.json` uses the default (angular)
+   preset, which only reads the `BREAKING CHANGE:` footer — a `!` in the
+   header is not parsed — so headers carry no `!` and the footer goes on
+   the identity commit.
 3. **Repo name on GitHub stays `big-dock-locker`.** External link hygiene;
    out of scope. A follow-up can rename it if desired.
 
@@ -87,18 +89,24 @@ Inside sources:
 | File                     | Change                                                                 |
 |--------------------------|------------------------------------------------------------------------|
 | `scripts/build-app.sh`   | `APP_NAME="BigDockLocker-$ARCH.app"` → `APP_NAME="DockLocker.app"` (arch suffix dropped). Binary path, copy target, codesign `--identifier` and designated requirement all switch to `com.danielvm.DockLocker`. |
-| `scripts/create-dmg.sh`  | `DMG_NAME="BigDockLocker-$DMG_LABEL.dmg"` → `DockLocker-$DMG_LABEL.dmg`; `APP_NAME` updated accordingly. |
-| `scripts/update-version.sh` | Any references to `BigDockLocker` paths/bundle keys updated. |
+| `scripts/create-dmg.sh`  | `DMG_NAME="BigDockLocker-$DMG_LABEL.dmg"` → `DockLocker-$DMG_LABEL.dmg`; `APP_NAME` updated accordingly. Because both architectures now build into the same `DockLocker.app`, the script checks `lipo -archs` against `--arch` before packaging. |
 | `scripts/health-check.sh`, `scripts/collect-diagnostics.sh` | Log paths `~/Library/Logs/BigDockLocker` → `~/Library/Logs/DockLocker`; unified-log predicate `com.danielvm.BigDockLocker` → `com.danielvm.DockLocker`. |
 | `scripts/fix-quarantine.sh` | Bundle filename updated. |
 | `run.sh`, `open_binary_folder.sh` | Bundle filename, binary name, codesign identifier, designated requirement. |
 | `.releaserc.json`        | Asset `path` and `label` for both DMGs. |
+| `.github/workflows/test-build-release.yml` | "Verify binary" step looks for the `DockLocker` binary. |
+| `.gitignore`             | Ignore `DockLocker.app/` and `DockLocker.zip`. |
 
 ### Docs (user-visible)
 
-`README.md`, `CLAUDE.md`, `GEMINI.md`, `CHANGELOG.md` (next release entry
-only — history stays), `specs/*.md` where names appear in commands or UX
-copy. Historical narrative references in `specs/` stay unchanged.
+`README.md`, `CLAUDE.md`, `GEMINI.md`, and the living product specs
+(`specs/BCP-*.md`). `CHANGELOG.md` is left to semantic-release. Historical
+plans (`specs/PLAN-*.md`, `DIAGNOSIS.md`, `IMPACT.md`, `RELEASE-PLAN.md`)
+stay unchanged: they record what was true when they were written.
+
+The previous DockLock → Big DockLocker rename also rewrote the name of the
+external product that inspired the app. It is **DockLock Pro**
+(docklockpro.com), so those mentions are restored rather than renamed.
 
 ## Phases (commits)
 
@@ -107,26 +115,26 @@ semantic-release picks it up.
 
 1. `docs(rename): plan DockLocker rename`
    — this file.
-2. `refactor(rename)!: move sources to DockLocker module`
+2. `refactor(rename): move sources to DockLocker module`
    — `git mv Sources/BigDockLocker Sources/DockLocker`,
      `git mv Tests/BigDockLockerTests Tests/DockLockerTests`,
      `git mv` each `BigDockLocker*.swift` → `DockLocker*.swift`,
      content substitutions, `Package.swift` target names.
-3. `feat(rename)!: switch bundle identity to DockLocker`
+3. `feat(rename): switch bundle identity to DockLocker`
    — `Info.plist` all keys; UI strings in Swift; log subsystem, directory,
      queue labels; NSError domain.
    — BREAKING CHANGE footer explaining Accessibility must be re-granted
      and the log directory moved.
-4. `build(rename)!: emit DockLocker.app and DockLocker-*.dmg`
+4. `build(rename): emit DockLocker.app and DockLocker-*.dmg`
    — `scripts/build-app.sh`, `scripts/create-dmg.sh`,
-     `scripts/update-version.sh`, `scripts/health-check.sh`,
-     `scripts/collect-diagnostics.sh`, `scripts/fix-quarantine.sh`,
-     `run.sh`, `open_binary_folder.sh`, `.releaserc.json`.
+     `scripts/health-check.sh`, `scripts/collect-diagnostics.sh`,
+     `scripts/fix-quarantine.sh`, `run.sh`, `open_binary_folder.sh`,
+     `.releaserc.json`, the CI workflow, `.gitignore`.
 5. `docs(rename): update README and project docs to DockLocker`
-   — `README.md`, `CLAUDE.md`, `GEMINI.md`, selectively in `specs/`.
+   — `README.md`, `CLAUDE.md`, `GEMINI.md`, `specs/BCP-*.md`, this plan.
 
-Only phase 2, 3 and 4 need a `!` + BREAKING CHANGE footer; phase 1 and 5
-are docs-only.
+Only phase 3 carries the BREAKING CHANGE footer; one is enough for
+semantic-release to cut a major.
 
 ## Verification
 

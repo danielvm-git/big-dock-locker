@@ -317,7 +317,7 @@ Test Cases: 4 scenarios (happy path, retry success, retry failure, disabled)
 
 ## Next Steps
 
-1. **Review Big DockLocker stories** (`BCP-STORIES.md`) with your team.
+1. **Review DockLocker stories** (`BCP-STORIES.md`) with your team.
 2. **Validate complexity levels** against your own experience. Are the L5/M3/S2 ratings reasonable?
 3. **Use for implementation:** Each story is a TDD task. Acceptance criteria are pass/fail. Audit requirements are non-negotiable.
 4. **Apply to other projects:** Once you master this template, every project becomes BCP-visible and countable.

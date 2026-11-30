@@ -136,6 +136,6 @@ Given [Edge condition]
 
 ---
 
-## Next: Big DockLocker Stories
+## Next: DockLocker Stories
 
 See `BCP-STORIES.md` for the complete app decomposed into BCP-aware stories.
